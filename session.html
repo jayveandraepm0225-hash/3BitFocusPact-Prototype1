@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Session | FocusPact</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="session-mode">
+
+    <div id="bg-layer" class="bg-default"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <button id="close-sidebar" class="close-sidebar">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo-sidebar">FocusPact<span class="dot">.</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="sidebar-link">📚 Library Hall</a>
+            <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+            <a href="soundscapes.html" class="sidebar-link">🎵 Soundscapes</a>
+            <a href="session.html" class="sidebar-link active">🎯 Study Session</a>
+            <a href="study-buddy.html" class="sidebar-link">🦉 Study Buddy</a>
+            <a href="profile.html" class="sidebar-link">👤 My Profile</a>
+            <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+            <a href="rules.html" class="sidebar-link">📜 The Code</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="sidebar-logout" style="display: none;">🚪 Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="glass-nav minimal-nav">
+        <a href="index.html" class="back-link">&larr; Exit Library</a>
+        <div class="session-info">
+            <span class="logged-user" id="logged-user-info">Guest</span>
+        </div>
+        <div class="session-controls">
+             <button id="theme-btn" class="icon-btn">🎨 Change Atmosphere</button>
+        </div>
+    </nav>
+
+    <div id="theme-modal" class="hidden">
+        <div class="modal-content">
+            <h3>Select Your Environment</h3>
+            <p style="font-size: 0.8rem; color:#888; margin-bottom: 20px;">Choose a backdrop that helps you focus.</p>
+            <div class="theme-grid">
+                <button onclick="changeBg('default')">Midnight Library</button>
+                <button onclick="changeBg('rain')">Rainy Window</button>
+                <button onclick="changeBg('fireplace')">Warm Fireplace</button>
+                <button onclick="changeBg('forest')">Foggy Forest</button>
+            </div>
+            <button id="close-theme" class="btn-text" style="margin-top: 20px;">Close Menu</button>
+        </div>
+    </div>
+
+    <div class="session-container fade-in-up">
+        
+        <div class="glass-panel session-video">
+            <div class="overlay-ui">
+                <div class="live-indicator">
+                    <div class="blink-dot"></div> LIVE
+                </div>
+                <div class="partner-meta hidden" id="partner-info">
+                    <strong>Connected:</strong> <span id="partner-name">Searching...</span>
+                </div>
+            </div>
+            <div class="video-container-wrapper" id="video-feed">
+                <div class="video-placeholder scanning-state" id="scanning-state">
+                    <div class="scan-line"></div>
+                    <p class="status-text">Initialize Pact to find partner...</p>
+                </div>
+
+                <!-- Partner Consent Dialog -->
+                <div id="consent-phase" class="hidden consent-overlay">
+                    <div class="consent-dialog">
+                        <h3>Partner Camera Consent Required</h3>
+                        <p>Your study partner is ready. Would you like to see their camera?</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 10px 0;">Their camera will be blurred until you confirm.</p>
+                        <button id="allow-camera-btn" onclick="allowPartnerCamera()" class="btn-primary">Allow Partner's Camera</button>
+                        <button id="deny-camera-btn" onclick="denyPartnerCamera()" class="btn-secondary">Continue Without Camera</button>
+                    </div>
+                </div>
+
+                <!-- Dual Video Layout -->
+                <div id="camera-active" class="hidden dual-video-layout">
+                    <div class="video-grid">
+                        <!-- Your Camera -->
+                        <div class="video-container your-camera">
+                            <div class="video-label" id="your-name-label">You</div>
+                            <video id="local-video" autoplay muted playsinline></video>
+                        </div>
+                        
+                        <!-- Partner Camera -->
+                        <div class="video-container partner-camera">
+                            <div class="video-label" id="partner-name-label">Partner</div>
+                            <video id="remote-video" autoplay playsinline></video>
+                            <canvas id="blur-canvas" class="hidden"></canvas>
+                            <div id="partner-blur-overlay" class="blur-overlay"></div>
+                            <button id="toggle-blur-btn" class="toggle-blur-btn hidden" title="Toggle blur effect">
+                                <span id="blur-toggle-text">🔓 Unblur</span>
+                            </button>
+                            <div id="partner-consent-dialog" class="partner-consent-dialog hidden">
+                                <div class="consent-content">
+                                    <h4>Your Partner's Camera</h4>
+                                    <p>Your partner wants to share their camera with you.</p>
+                                    <button onclick="confirmPartnerVideo()" class="btn-primary">Yes, Show Me</button>
+                                    <button onclick="rejectPartnerVideo()" class="btn-secondary">No, Keep Blurred</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Session Actions -->
+                    <div class="session-actions">
+                        <button id="add-buddy-btn" onclick="addStudyBuddy()" class="buddy-btn">👥 Add Study Buddy</button>
+                        <button id="report-btn" onclick="reportUser()" class="report-btn">⚠️ Report User</button>
+                        <button id="block-btn" onclick="blockUser()" class="block-btn">🚫 Block User</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel session-controls-panel">
+            
+            <div id="code-conduct-phase">
+                <h2 style="font-family: var(--font-head);">Code of Conduct</h2>
+                <div class="conduct-box">
+                    <h3>Before you enter the pact, you must agree to our Code of Conduct:</h3>
+                    <ul style="text-align: left; margin: 20px 0; color: var(--text-main);">
+                        <li><strong>The Vow of Silence:</strong> Microphones are muted. Communication is non-verbal.</li>
+                        <li><strong>The Camera Pact:</strong> Cameras must remain on. You are being witnessed, not monitored.</li>
+                        <li><strong>The Penalty:</strong> Leaving early triggers a 30-minute lockout.</li>
+                        <li><strong>Content Standards:</strong> Explicit or offensive content is prohibited. Violations result in immediate action.</li>
+                    </ul>
+                    <div style="display: flex; align-items: center; margin: 20px 0;">
+                        <input type="checkbox" id="code-conduct-checkbox" style="width: 20px; height: 20px; accent-color: var(--gold); margin-right: 10px;">
+                        <label for="code-conduct-checkbox" style="margin: 0;">I have read and agree to the Code of Conduct</label>
+                    </div>
+                    <button id="proceed-btn" onclick="proceedToSetup()" class="btn-primary" style="opacity: 0.5; cursor: not-allowed;" disabled>Proceed to Session Setup</button>
+                </div>
+            </div>
+
+            <div id="setup-phase" class="hidden">
+                <h2 style="font-family: var(--font-head);">Define Objective</h2>
+                <div class="input-group">
+                    <label>I will focus on:</label>
+                    <input type="text" id="task-input" placeholder="e.g. Calculus Chapter 4 Problem Set">
+                </div>
+                <div class="input-group">
+                    <label>Duration:</label>
+                    <select id="duration-select">
+                        <option value="25">25 Minutes (Pomodoro)</option>
+                        <option value="50" selected>50 Minutes (Deep Work)</option>
+                    </select>
+                </div>
+                <button id="start-btn" onclick="startSession()">Commit to Pact</button>
+            </div>
+
+            <div id="active-phase" class="hidden">
+                <div class="timer-box">
+                    <span id="timer">50:00</span>
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none"/>
+                            <circle id="progress-circle" cx="60" cy="60" r="54" stroke="var(--gold)" stroke-width="6" fill="none"
+                                    stroke-dasharray="339.292" stroke-dashoffset="339.292" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="session-motivation">
+                    <p id="motivation-quote">"The only way to do great work is to love what you do." - Steve Jobs</p>
+                </div>
+
+                <div class="current-task">
+                    <span class="label">Current Focus:</span>
+                    <p id="task-display">...</p>
+                </div>
+
+                <div class="emoji-panel">
+                    <h4>Send encouragement to your partner:</h4>
+                    <div class="emoji-buttons">
+                        <button onclick="sendEmoji('💪')" class="emoji-btn">💪</button>
+                        <button onclick="sendEmoji('🔥')" class="emoji-btn">🔥</button>
+                        <button onclick="sendEmoji('🎯')" class="emoji-btn">🎯</button>
+                        <button onclick="sendEmoji('⚡')" class="emoji-btn">⚡</button>
+                        <button onclick="sendEmoji('🌟')" class="emoji-btn">🌟</button>
+                        <button onclick="sendEmoji('🙌')" class="emoji-btn">🙌</button>
+                    </div>
+                    <div id="emoji-notifications" class="emoji-notifications"></div>
+                </div>
+
+                <button class="abort-btn" onclick="abortSession()">Break Pact (Penalty)</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

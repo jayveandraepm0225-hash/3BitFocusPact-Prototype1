@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | FocusPact</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="bg-layer" class="bg-default"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <button id="close-sidebar" class="close-sidebar">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo-sidebar">FocusPact<span class="dot">.</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="sidebar-link">📚 Library Hall</a>
+            <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+            <a href="soundscapes.html" class="sidebar-link">🎵 Soundscapes</a>
+            <a href="session.html" class="sidebar-link">🎯 Study Session</a>
+            <a href="study-buddy.html" class="sidebar-link">🦉 Study Buddy</a>
+            <a href="profile.html" class="sidebar-link active">👤 My Profile</a>
+            <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+            <a href="rules.html" class="sidebar-link">📜 The Code</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="sidebar-logout">🚪 Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="glass-nav minimal-nav">
+        <a href="index.html" class="back-link">&larr; Back to Library</a>
+        <div class="logo" style="flex: 1; text-align: center;">FocusPact<span class="dot">.</span></div>
+        <div style="width: 100px;"></div>
+    </nav>
+
+    <div class="container section-padding fade-in-up">
+        <h1 class="section-title">My Profile</h1>
+
+        <div class="profile-content">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar" id="profile-avatar">?</div>
+                <div class="profile-info">
+                    <h2 id="profile-name">Loading...</h2>
+                    <p id="profile-email" class="profile-email">Loading...</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-label">Sessions</span>
+                            <span class="stat-value" id="stat-sessions">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">XP</span>
+                            <span class="stat-value" id="stat-xp">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Reputation</span>
+                            <span class="stat-value" id="stat-reputation">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Streak</span>
+                            <span class="stat-value" id="stat-streak">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Sections -->
+            <div class="profile-sections">
+                <!-- Bio Section -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>About Me</h3>
+                        <button onclick="editBio()" class="edit-btn">✏️ Edit</button>
+                    </div>
+                    <p id="profile-bio" class="profile-bio">Loading...</p>
+                </div>
+
+                <!-- Study Buddies Section -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>Study Buddies</h3>
+                        <button onclick="addNewBuddy()" class="edit-btn">+ Add</button>
+                    </div>
+                    <div id="buddies-list" class="buddies-list">
+                        <p class="empty-message">No study buddies yet. Add one during a session!</p>
+                    </div>
+                </div>
+
+                <!-- Colleagues Section -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3>Colleagues</h3>
+                        <button onclick="addNewColleague()" class="edit-btn">+ Add</button>
+                    </div>
+                    <div id="colleagues-list" class="colleagues-list">
+                        <p class="empty-message">No colleagues added yet.</p>
+                    </div>
+                </div>
+
+                <!-- Achievements Section -->
+                <div class="profile-section">
+                    <h3>Achievements</h3>
+                    <div id="achievements-list" class="achievements-list">
+                        <p class="empty-message">Unlock achievements by completing sessions!</p>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="profile-section danger-zone">
+                    <h3>Danger Zone</h3>
+                    <button onclick="resetProgress()" class="btn-danger">🔄 Reset Progress</button>
+                    <button onclick="deleteAccount()" class="btn-danger delete-btn">🗑️ Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+    <script src="bgm.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy | FocusPact</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="bg-layer" class="bg-default"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <button id="close-sidebar" class="close-sidebar">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo-sidebar">FocusPact<span class="dot">.</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="sidebar-link">📚 Library Hall</a>
+            <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+            <a href="soundscapes.html" class="sidebar-link">🎵 Soundscapes</a>
+            <a href="session.html" class="sidebar-link">🎯 Study Session</a>
+            <a href="study-buddy.html" class="sidebar-link active">🦉 Study Buddy</a>
+            <a href="profile.html" class="sidebar-link">👤 My Profile</a>
+            <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+            <a href="rules.html" class="sidebar-link">📜 The Code</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="sidebar-logout" style="display: none;">🚪 Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="glass-nav">
+        <div class="logo">FocusPact<span class="dot">.</span></div>
+        <div class="nav-links">
+            <a href="index.html">Library Hall</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="soundscapes.html">Soundscapes</a>
+            <a href="settings.html">Settings</a>
+            <a href="rules.html">The Code</a>
+        </div>
+        <a href="session.html" class="cta-btn">Enter Session</a>
+    </nav>
+
+    <main class="section-padding">
+        <div class="container">
+            <h1 class="section-title">Your Study Buddy</h1>
+            <p class="section-subtitle">Meet your focus companion! Click on them for encouragement and watch them grow with your study sessions.</p>
+
+            <div class="buddy-container">
+                <div class="buddy-display">
+                    <div id="buddy-character" class="buddy-character" onclick="petBuddy()">
+                        🦉
+                    </div>
+
+                    <div class="buddy-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Level:</span>
+                            <span id="buddy-level" class="stat-value">1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">XP:</span>
+                            <span id="buddy-xp" class="stat-value">0/100</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Mood:</span>
+                            <span id="buddy-mood" class="stat-value">Happy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buddy-actions">
+                    <button onclick="feedBuddy()" class="buddy-btn">🍎 Feed</button>
+                    <button onclick="playWithBuddy()" class="buddy-btn">🎾 Play</button>
+                    <button onclick="encourageBuddy()" class="buddy-btn">💪 Encourage</button>
+                    <button onclick="restBuddy()" class="buddy-btn">😴 Rest</button>
+                    <button onclick="customizeBuddy()" class="buddy-btn">🎨 Customize</button>
+                </div>
+
+                <div class="buddy-message" id="buddy-message">
+                    <p>Hi! I'm your study buddy! Click me to get started! 📚</p>
+                </div>
+
+                <div class="buddy-progress">
+                    <div class="progress-bar">
+                        <div id="xp-bar" class="xp-fill" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text">Complete study sessions to level up your buddy!</p>
+                </div>
+            </div>
+
+            <div class="buddy-achievements">
+                <h3>Buddy Achievements</h3>
+                <div class="achievement-grid">
+                    <div id="achievement-1" class="achievement-item locked">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-text">First Session</div>
+                    </div>
+                    <div id="achievement-2" class="achievement-item locked">
+                        <div class="achievement-icon">📈</div>
+                        <div class="achievement-text">Level 5 Buddy</div>
+                    </div>
+                    <div id="achievement-3" class="achievement-item locked">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-text">5 Day Streak</div>
+                    </div>
+                    <div id="achievement-4" class="achievement-item locked">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-text">Study Master</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="study-buddy.js"></script>
+    <script src="bgm.js"></script>
+</body>
+</html>

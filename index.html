@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPact | The Reciprocal Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="bg-layer" class="bg-default"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <button id="close-sidebar" class="close-sidebar">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo-sidebar">FocusPact<span class="dot">.</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="sidebar-link active">📚 Library Hall</a>
+            <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+            <a href="soundscapes.html" class="sidebar-link">🎵 Soundscapes</a>
+            <a href="session.html" class="sidebar-link">🎯 Study Session</a>
+            <a href="study-buddy.html" class="sidebar-link">🦉 Study Buddy</a>
+            <a href="profile.html" class="sidebar-link">👤 My Profile</a>
+            <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+            <a href="rules.html" class="sidebar-link">📜 The Code</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="sidebar-logout" style="display: none;">🚪 Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="glass-nav">
+        <div class="logo">FocusPact<span class="dot">.</span></div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Library Hall</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="soundscapes.html">Soundscapes</a>
+            <a href="settings.html">Settings</a>
+            <a href="study-buddy.html">Study Buddy</a>
+            <a href="rules.html">The Code</a>
+        </div>
+        <div class="nav-right">
+            <div class="profile-circle-container">
+                <button id="profile-circle" class="profile-circle hidden" title="Click for profile menu">
+                    <span id="profile-initial">?</span>
+                </button>
+                <div id="profile-menu" class="profile-menu hidden">
+                    <div class="profile-menu-header">
+                        <span id="profile-username">Guest</span>
+                    </div>
+                    <a href="profile.html" class="menu-item">👤 My Profile</a>
+                    <button onclick="editProfile()" class="menu-item">✏️ Edit Profile</button>
+                    <button onclick="viewBuddies()" class="menu-item">👥 Study Buddies</button>
+                    <button onclick="viewStats()" class="menu-item">📊 My Stats</button>
+                    <button onclick="logout()" class="menu-item logout-btn">🚪 Sign Out</button>
+                </div>
+            </div>
+            <a href="session.html" class="cta-btn">Enter Session</a>
+        </div>
+    </nav>
+
+    <header class="hero section-padding">
+        <div class="hero-content fade-in-up">
+            <div class="live-ticker">
+                <span class="pulse-dot"></span> Minds United in Focus
+            </div>
+            <h1>Silence is easier<br>when <span class="gold-text">shared</span>.</h1>
+            <p>The anti-distraction platform where quitting has a social cost. Connect with a live partner, lock your task, and work in silence.</p>
+            <div class="hero-buttons" style="margin-top: 30px;">
+                <a href="session.html" class="btn-primary">Enter a session</a>
+                <a href="#how-it-works" class="btn-text">How it works &darr;</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="how-it-works" class="content-section">
+        <div class="container">
+            <h2 class="section-title">The Protocol</h2>
+            <div class="card-grid">
+                <div class="feature-card scroll-reveal">
+                    <div class="icon">01</div>
+                    <h3>The Vow</h3>
+                    <p>Enter your specific task. Once you click "Start," you are locked in for 50 minutes. No tab switching allowed.</p>
+                </div>
+                <div class="feature-card scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="icon">02</div>
+                    <h3>The Witness</h3>
+                    <p>You are paired live with another student via video. Mics are muted. Their presence is your accountability.</p>
+                </div>
+                <div class="feature-card scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="icon">03</div>
+                    <h3>The Penalty</h3>
+                    <p>Leaving early flags your account. You receive a 30-minute "Time-Out" ban. Do not break the pact.</p>
+                </div>
+                <div class="feature-card scroll-reveal" style="transition-delay: 0.3s;">
+                    <div class="icon">04</div>
+                    <h3>Content Integrity</h3>
+                    <p>All content must be appropriate. Explicit or offensive material is prohibited and will result in immediate action.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="community" class="content-section">
+        <div class="container">
+            <!-- Join Community Section (shown when not logged in) -->
+            <div id="join-community-section" class="join-community-section">
+                <h2>Join our Community</h2>
+                <p>Connect with focused minds across the globe. Build your streak, unlock achievements, and grow together.</p>
+                <a href="signin.html" class="btn-primary">Sign Up Now</a>
+            </div>
+            
+            <!-- User Greeting Section (shown when logged in) -->
+            <div id="user-greeting-section" class="user-greeting-section hidden">
+                <h2>Welcome back, <span class="username" id="greeting-username">Scholar</span></h2>
+                <div class="quote" id="greeting-quote">
+                    "The secret of your future is hidden in your daily routine." - Mike Murdock
+                </div>
+            </div>
+            
+            <h2 class="section-title">Top Scholars This Week</h2>
+            <div class="leaderboard scroll-reveal">
+                <div class="row header">
+                    <span>Rank</span>
+                    <span>Student ID</span>
+                    <span>University</span>
+                    <span>Status</span>
+                </div>
+                <div class="row">
+                    <span>1</span>
+                    <span>User_9921</span>
+                    <span>Oxford</span>
+                    <span class="gold-text">Dedicated</span>
+                </div>
+                <div class="row">
+                    <span>2</span>
+                    <span>User_1102</span>
+                    <span>MIT</span>
+                    <span class="gold-text">Committed</span>
+                </div>
+                <div class="row">
+                    <span>3</span>
+                    <span>User_5591</span>
+                    <span>U. Tokyo</span>
+                    <span class="gold-text">Focused</span>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="session.html" class="btn-primary">Join the Ranks</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-flex">
+            <div>
+                <div class="logo">FocusPact.</div>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">Designed for the obsessed.</p>
+            </div>
+            <div class="footer-links">
+                <a href="rules.html">Privacy</a>
+                <a href="rules.html">Terms</a>
+                <a href="mailto:support@focuspact.com">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="bgm.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soundscapes | FocusPact</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="bg-layer" class="bg-forest"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <button id="close-sidebar" class="close-sidebar">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo-sidebar">FocusPact<span class="dot">.</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="sidebar-link">📚 Library Hall</a>
+            <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+            <a href="soundscapes.html" class="sidebar-link active">🎵 Soundscapes</a>
+            <a href="session.html" class="sidebar-link">🎯 Study Session</a>
+            <a href="study-buddy.html" class="sidebar-link">🦉 Study Buddy</a>
+            <a href="profile.html" class="sidebar-link">👤 My Profile</a>
+            <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+            <a href="rules.html" class="sidebar-link">📜 The Code</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="sidebar-logout" style="display: none;">🚪 Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="glass-nav">
+        <div class="logo">FocusPact<span class="dot">.</span></div>
+        <div class="nav-links">
+            <a href="index.html">Library Hall</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="soundscapes.html" class="active">Soundscapes</a>
+            <a href="settings.html">Settings</a>
+            <a href="rules.html">The Code</a>
+        </div>
+        <a href="session.html" class="cta-btn">Start Session</a>
+    </nav>
+
+    <div class="container section-padding fade-in-up">
+        <h1 class="section-title">Focus Soundscapes</h1>
+        <p class="soundscapes-intro">Immerse yourself in carefully crafted audio environments designed to enhance concentration and flow.</p>
+
+        <div class="soundscapes-grid">
+            <!-- Library Ambience -->
+            <div class="soundscape-card" data-sound="library">
+                <div class="soundscape-icon">📚</div>
+                <h3>Library Ambience</h3>
+                <p>Gentle page turning, soft whispers, and the comforting hum of focused scholars.</p>
+                <div class="sound-controls">
+                    <button class="play-btn" onclick="playSound('library')">▶️ Play</button>
+                    <input type="range" class="volume-slider" min="0" max="100" value="50" oninput="adjustVolume('library', this.value)">
+                </div>
+            </div>
+
+            <!-- Rain on Window -->
+            <div class="soundscape-card" data-sound="rain">
+                <div class="soundscape-icon">🌧️</div>
+                <h3>Rain on Window</h3>
+                <p>Soothing rainfall with distant thunder, perfect for deep concentration.</p>
+                <div class="sound-controls">
+                    <button class="play-btn" onclick="playSound('rain')">▶️ Play</button>
+                    <input type="range" class="volume-slider" min="0" max="100" value="50" oninput="adjustVolume('rain', this.value)">
+                </div>
+            </div>
+
+            <!-- Forest Dawn -->
+            <div class="soundscape-card" data-sound="forest">
+                <div class="soundscape-icon">🌲</div>
+                <h3>Forest Dawn</h3>
+                <p>Birdsong at sunrise, gentle wind through leaves, and morning forest ambiance.</p>
+                <div class="sound-controls">
+                    <button class="play-btn" onclick="playSound('forest')">▶️ Play</button>
+                    <input type="range" class="volume-slider" min="0" max="100" value="50" oninput="adjustVolume('forest', this.value)">
+                </div>
+            </div>
+
+            <!-- Coffee Shop -->
+            <div class="soundscape-card" data-sound="cafe">
+                <div class="soundscape-icon">☕</div>
+                <h3>Coffee Shop</h3>
+                <p>The perfect background buzz of a busy café with espresso machines and conversation.</p>
+                <div class="sound-controls">
+                    <button class="play-btn" onclick="playSound('cafe')">▶️ Play</button>
+                    <input type="range" class="volume-slider" min="0" max="100" value="50" oninput="adjustVolume('cafe', this.value)">
+                </div>
+            </div>
+
+            <!-- Ocean Waves -->
+            <div class="soundscape-card" data-sound="ocean">
+                <div class="soundscape-icon">🌊</div>
+                <h3>Ocean Waves</h3>
+                <p>Rhythmic waves crashing on shore, creating a meditative flow state.</p>
+                <div class="sound-controls">
+                    <button class="play-btn" onclick="playSound('ocean')">▶️ Play</button>
+                    <input type="range" class="volume-slider" min="0" max="100" value="50" oninput="adjustVolume('ocean', this.value)">
+                </div>
+            </div>
+
+            <!-- Fireplace -->
+            <div class="soundscape-card" data-sound="fireplace">
+                <div class="soundscape-icon">🔥</div>
+                <h3>Fireplace</h3>
+                <p>Crackling fire with occasional pops, creating warmth and focus.</p>
+                <div class="sound-controls">
+                    <button class="play-btn" onclick="playSound('fireplace')">▶️ Play</button>
+                    <input type="range" class="volume-slider" min="0" max="100" value="50" oninput="adjustVolume('fireplace', this.value)">
+                </div>
+            </div>
+        </div>
+
+        <div class="soundscape-info">
+            <h2>Why Soundscapes Matter</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>🎵 Mask Distractions</h4>
+                    <p>Consistent ambient noise helps mask unpredictable interruptions and creates mental boundaries.</p>
+                </div>
+                <div class="info-card">
+                    <h4>🧠 Enhance Focus</h4>
+                    <p>Certain frequencies and rhythms can induce flow states and improve concentration.</p>
+                </div>
+                <div class="info-card">
+                    <h4>😌 Reduce Anxiety</h4>
+                    <p>Familiar, soothing sounds create a sense of comfort and reduce focus-related stress.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="soundscapes.js"></script>
+    <script src="bgm.js"></script>
+</body>
+</html>

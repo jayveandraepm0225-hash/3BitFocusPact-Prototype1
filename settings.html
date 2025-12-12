@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | FocusPact</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="bg-layer" class="bg-default"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <button id="close-sidebar" class="close-sidebar">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo-sidebar">FocusPact<span class="dot">.</span></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="sidebar-link">📚 Library Hall</a>
+            <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+            <a href="soundscapes.html" class="sidebar-link">🎵 Soundscapes</a>
+            <a href="session.html" class="sidebar-link">🎯 Study Session</a>
+            <a href="study-buddy.html" class="sidebar-link">🦉 Study Buddy</a>
+            <a href="profile.html" class="sidebar-link">👤 My Profile</a>
+            <a href="settings.html" class="sidebar-link active">⚙️ Settings</a>
+            <a href="rules.html" class="sidebar-link">📜 The Code</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="sidebar-logout" style="display: none;">🚪 Sign Out</button>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button -->
+    <button id="sidebar-toggle" class="sidebar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="glass-nav">
+        <div class="logo">FocusPact<span class="dot">.</span></div>
+        <div class="nav-links">
+            <a href="index.html">Library Hall</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="soundscapes.html">Soundscapes</a>
+            <a href="settings.html" class="active">Settings</a>
+            <a href="rules.html">The Code</a>
+        </div>
+        <a href="session.html" class="cta-btn">Start Session</a>
+    </nav>
+
+    <div class="container section-padding fade-in-up">
+        <h1 class="settings-section-title">Settings</h1>
+
+        <div class="settings-grid">
+            <!-- Session Preferences -->
+            <div class="settings-section">
+                <h2>Session Preferences</h2>
+
+                <div class="setting-item">
+                    <label for="default-duration">Default Session Duration:</label>
+                    <select id="default-duration">
+                        <option value="25">25 Minutes (Pomodoro)</option>
+                        <option value="50" selected>50 Minutes (Deep Work)</option>
+                        <option value="90">90 Minutes (Ultra Focus)</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="inactivity-warning">Inactivity Warning Time:</label>
+                    <select id="inactivity-warning">
+                        <option value="3">3 Minutes</option>
+                        <option value="5" selected>5 Minutes</option>
+                        <option value="10">10 Minutes</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="auto-start-soundscape">Auto-start Soundscape:</label>
+                    <select id="auto-start-soundscape">
+                        <option value="none">None</option>
+                        <option value="library">Library Ambience</option>
+                        <option value="rain">Rain on Window</option>
+                        <option value="forest">Forest Dawn</option>
+                        <option value="cafe">Coffee Shop</option>
+                        <option value="ocean">Ocean Waves</option>
+                        <option value="fireplace">Fireplace</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Appearance -->
+            <div class="settings-section">
+                <h2>Appearance</h2>
+
+                <div class="setting-item">
+                    <label for="default-theme">Default Background Theme:</label>
+                    <select id="default-theme">
+                        <option value="default">Midnight Library</option>
+                        <option value="rain">Rainy Window</option>
+                        <option value="fireplace">Warm Fireplace</option>
+                        <option value="forest">Foggy Forest</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="font-size">Interface Font Size:</label>
+                    <select id="font-size">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+
+                <div class="setting-item checkbox-item">
+                    <input type="checkbox" id="reduce-animations" checked>
+                    <label for="reduce-animations">Enable smooth animations</label>
+                </div>
+
+                <div class="setting-item checkbox-item">
+                    <input type="checkbox" id="sound-effects" checked>
+                    <label for="sound-effects">Enable session sound effects</label>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="settings-section">
+                <h2>Notifications</h2>
+
+                <div class="setting-item checkbox-item">
+                    <input type="checkbox" id="session-reminders" checked>
+                    <label for="session-reminders">Daily session reminders</label>
+                </div>
+
+                <div class="setting-item checkbox-item">
+                    <input type="checkbox" id="streak-notifications" checked>
+                    <label for="streak-notifications">Streak milestone notifications</label>
+                </div>
+
+                <div class="setting-item checkbox-item">
+                    <input type="checkbox" id="achievement-unlock" checked>
+                    <label for="achievement-unlock">Achievement unlock notifications</label>
+                </div>
+            </div>
+
+            <!-- Privacy & Data -->
+            <div class="settings-section">
+                <h2>Privacy & Data</h2>
+
+                <div class="setting-item checkbox-item">
+                    <input type="checkbox" id="analytics-tracking" checked>
+                    <label for="analytics-tracking">Allow anonymous usage analytics</label>
+                </div>
+
+                <div class="setting-item">
+                    <button class="btn-text" onclick="exportData()">Export My Data</button>
+                </div>
+
+                <div class="setting-item">
+                    <button class="btn-text danger" onclick="clearAllData()">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-actions">
+            <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+            <button class="btn-text" onclick="resetToDefaults()">Reset to Defaults</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="settings.js"></script>
+    <script src="bgm.js"></script>
+</body>
+</html>
